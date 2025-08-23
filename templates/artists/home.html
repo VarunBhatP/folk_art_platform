@@ -1,13 +1,13 @@
 {% extends 'base.html' %}
 
 {% block content %}
-<div class="jumbotron bg-light p-5 rounded-3">
+<div class="jumbotron bg-light p-5 rounded-3 mb-4">
     <h1 class="display-4">Welcome to Folk Art Platform</h1>
     <p class="lead">Discover and promote traditional Indian folk artforms like Warli, Madhubani, and Pithora.</p>
     <a class="btn btn-primary btn-lg" href="{% url 'gallery' %}">Explore Gallery</a>
 </div>
 
-<div class="row mt-5">
+<div class="row">
     <div class="col-12">
         <h2>Featured Artworks</h2>
     </div>
@@ -26,7 +26,16 @@
     </div>
     {% empty %}
     <div class="col-12">
-        <p>No artworks uploaded yet. <a href="{% url 'upload_artwork' %}">Be the first to share!</a></p>
+        <div class="alert alert-info">
+            <h4>No artworks yet!</h4>
+            <p>Be the first artist to share your traditional folk art. 
+            {% if user.is_authenticated %}
+                <a href="{% url 'upload_artwork' %}">Upload your artwork now!</a>
+            {% else %}
+                <a href="{% url 'register' %}">Register</a> to start sharing.
+            {% endif %}
+            </p>
+        </div>
     </div>
     {% endfor %}
 </div>

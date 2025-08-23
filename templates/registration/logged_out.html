@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block title %}Logged Out - Folk Art Platform{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow">
+                <div class="card-body text-center py-5">
+                    <i class="fas fa-sign-out-alt fa-4x text-muted mb-4"></i>
+                    <h2 class="mb-3">You've been logged out</h2>
+                    <p class="text-muted mb-4">Thank you for visiting Folk Art Platform. Your session has been ended successfully.</p>
+                    
+                    <div class="d-flex flex-column gap-2">
+                        <a href="{% url 'login' %}" class="btn btn-primary">
+                            <i class="fas fa-sign-in-alt me-2"></i>Login Again
+                        </a>
+                        <a href="{% url 'home' %}" class="btn btn-outline-secondary">
+                            <i class="fas fa-home me-2"></i>Go to Homepage
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+
+{% block title %}My Profile - Folk Art Platform{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row">
+        <div class="col-md-8 mx-auto">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h3 class="mb-0"><i class="fas fa-user-circle me-2"></i>My Profile</h3>
+                </div>
+                <div class="card-body">
+                    <form method="post" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        
+                        <div class="text-center mb-4">
+                            {% if artist_profile.profile_image %}
+                                <img src="{{ artist_profile.profile_image.url }}" class="rounded-circle" width="120" height="120" style="object-fit: cover;">
+                            {% else %}
+                                <div class="bg-secondary rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 120px; height: 120px;">
+                                    <i class="fas fa-user text-white fa-3x"></i>
+                                </div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="{{ profile_form.profile_image.id_for_label }}" class="form-label">
+                                <i class="fas fa-image me-2"></i>Profile Image
+                            </label>
+                            {{ profile_form.profile_image }}
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="{{ profile_form.bio.id_for_label }}" class="form-label">
+                                <i class="fas fa-user-edit me-2"></i>Bio
+                            </label>
+                            {{ profile_form.bio }}
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="{{ profile_form.location.id_for_label }}" class="form-label">
+                                <i class="fas fa-map-marker-alt me-2"></i>Location
+                            </label>
+                            {{ profile_form.location }}
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="{{ profile_form.art_forms.id_for_label }}" class="form-label">
+                                <i class="fas fa-palette me-2"></i>Art Forms
+                            </label>
+                            {{ profile_form.art_forms }}
+                            <div class="form-text">e.g., Warli, Madhubani, Pithora</div>
+                        </div>
+                        
+                        <div class="d-flex justify-content-between">
+                            <a href="{% url 'my_artworks' %}" class="btn btn-secondary">
+                                <i class="fas fa-images me-2"></i>My Artworks
+                            </a>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save me-2"></i>Update Profile
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+
+{% block title %}Discover Art - Folk Art Platform{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="hero-section pattern-bg rounded mb-5">
+        <div class="text-center py-5">
+            <h1 class="display-4"><i class="fas fa-compass me-3"></i>Discover Amazing Folk Art</h1>
+            <p class="lead">Explore traditional Indian artforms and connect with talented artists</p>
+        </div>
+    </div>
+    
+    <!-- Recommended Artworks -->
+    <section class="mb-5">
+        <h3 class="mb-4">
+            <i class="fas fa-star me-2 text-warning"></i>
+            {% if user.is_authenticated %}Recommended for You{% else %}Featured Artworks{% endif %}
+        </h3>
+        <div class="row">
+            {% for artwork in recommended_artworks %}
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="card art-card shadow-sm">
+                        {% if artwork.image %}
+                            <img src="{{ artwork.image.url }}" class="card-img-top" style="height: 200px; object-fit: cover;">
+                        {% endif %}
+                        <div class="card-body">
+                            <h6 class="card-title">{{ artwork.title }}</h6>
+                            <p class="card-text small text-muted">
+                                by {{ artwork.artist.user.first_name }} {{ artwork.artist.user.last_name }}
+                            </p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="badge bg-primary">{{ artwork.get_art_form_display }}</span>
+                                <small class="text-muted">{{ artwork.views }} views</small>
+                            </div>
+                            <a href="{% url 'artwork_detail' artwork.pk %}" class="btn btn-outline-primary btn-sm mt-2">
+                                <i class="fas fa-eye me-1"></i>View Details
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            {% empty %}
+                <div class="col-12">
+                    <div class="alert alert-info">
+                        <p class="mb-0">No recommended artworks available yet.</p>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </section>
+    
+    <!-- Trending Artworks -->
+    <section class="mb-5">
+        <h3 class="mb-4">
+            <i class="fas fa-fire me-2 text-danger"></i>Trending Now
+        </h3>
+        <div class="row">
+            {% for artwork in trending_artworks %}
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="card art-card shadow-sm">
+                        {% if artwork.image %}
+                            <img src="{{ artwork.image.url }}" class="card-img-top" style="height: 200px; object-fit: cover;">
+                        {% endif %}
+                        <div class="card-body">
+                            <h6 class="card-title">{{ artwork.title }}</h6>
+                            <p class="card-text small text-muted">
+                                by {{ artwork.artist.user.first_name }} {{ artwork.artist.user.last_name }}
+                            </p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="badge bg-success">{{ artwork.get_art_form_display }}</span>
+                                <small class="text-muted">
+                                    <i class="fas fa-fire me-1 text-danger"></i>{{ artwork.views }} views
+                                </small>
+                            </div>
+                            <a href="{% url 'artwork_detail' artwork.pk %}" class="btn btn-outline-primary btn-sm mt-2">
+                                <i class="fas fa-eye me-1"></i>View Details
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            {% empty %}
+                <div class="col-12">
+                    <div class="alert alert-info">
+                        <p class="mb-0">No trending artworks available yet.</p>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </section>
+</div>
+{% endblock %}
