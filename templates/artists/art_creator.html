@@ -1,60 +1,243 @@
 {% extends 'base.html' %}
 
+{% block title %}Folk Art Creator - Digital Canvas{% endblock %}
+
 {% block content %}
-<div class="row">
-    <div class="col-md-8">
-        <h2>Folk Art Creator</h2>
-        <canvas id="artCanvas" width="600" height="400" style="border: 2px solid #ddd; cursor: crosshair;"></canvas>
-        <br><br>
-        <div class="btn-group" role="group">
-            <button class="btn btn-outline-primary" onclick="setTool('brush')">Brush</button>
-            <button class="btn btn-outline-primary" onclick="setTool('warli')">Warli Patterns</button>
-            <button class="btn btn-outline-primary" onclick="setTool('madhubani')">Madhubani Patterns</button>
-            <button class="btn btn-outline-success" onclick="saveArtwork()">Save Artwork</button>
-            <button class="btn btn-outline-danger" onclick="clearCanvas()">Clear</button>
-        </div>
-    </div>
-    <div class="col-md-4">
-        <h4>Pattern Library</h4>
-        <div class="pattern-gallery">
-            <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTAiIGhlaWdodD0iNTAiPjxjaXJjbGUgY3g9IjI1IiBjeT0iMjUiIHI9IjIwIiBzdHJva2U9ImJsYWNrIiBmaWxsPSJub25lIi8+PC9zdmc+" class="pattern-btn" onclick="addPattern('circle')">
-            <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTAiIGhlaWdodD0iNTAiPjxwb2x5Z29uIHBvaW50cz0iMjUsMTAgMTAsNDAgNDAsNDAiIHN0cm9rZT0iYmxhY2siIGZpbGw9Im5vbmUiLz48L3N2Zz4=" class="pattern-btn" onclick="addPattern('triangle')">
+<div class="container-fluid">
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <div class="card shadow-lg">
+                <div class="card-header text-white p-4" style="background: var(--gradient-cosmic);">
+                    <h2 class="display-font mb-2">
+                        <span class="fas fa-paint-brush me-3"></span>Folk Art Digital Canvas
+                    </h2>
+                    <p class="mb-0 opacity-90">Create beautiful traditional art with modern tools</p>
+                </div>
+                <div class="card-body p-4">
+                    <canvas id="artCanvas" width="800" height="600" 
+                            style="border: 4px solid var(--neutral-200); border-radius: var(--radius-lg); cursor: crosshair; background: white; width: 100%; max-width: 800px; box-shadow: var(--shadow-md);"></canvas>
+                    
+                    <div class="mt-4 d-flex flex-wrap gap-3">
+                        <button class="btn btn-outline-primary active" onclick="setTool('brush')" data-tool="brush">
+                            <span class="fas fa-paint-brush me-2"></span>Free Brush
+                        </button>
+                        <button class="btn btn-outline-primary" onclick="setTool('warli')" data-tool="warli">
+                            <span class="fas fa-circle me-2"></span>Warli Patterns
+                        </button>
+                        <button class="btn btn-outline-primary" onclick="setTool('madhubani')" data-tool="madhubani">
+                            <span class="fas fa-star me-2"></span>Madhubani Flowers
+                        </button>
+                        <button class="btn btn-success btn-lg ms-auto" onclick="saveArtwork()">
+                            <span class="fas fa-save me-2"></span>Save Masterpiece
+                        </button>
+                        <button class="btn btn-outline-danger" onclick="clearCanvas()">
+                            <span class="fas fa-trash me-2"></span>Clear Canvas
+                        </button>
+                    </div>
+                </div>
+            </div>
         </div>
         
-        <h4 class="mt-4">Color Palette</h4>
-        <div class="color-palette">
-            <div class="color-btn" style="background: #8B4513;" onclick="setColor('#8B4513')"></div>
-            <div class="color-btn" style="background: #FF0000;" onclick="setColor('#FF0000')"></div>
-            <div class="color-btn" style="background: #000000;" onclick="setColor('#000000')"></div>
-            <div class="color-btn" style="background: #FFFFFF;" onclick="setColor('#FFFFFF')"></div>
+        <div class="col-lg-4">
+            <!-- FIXED Pattern Library -->
+            <div class="card shadow-lg mb-4">
+                <div class="card-header" style="background: var(--gradient-sunset); color: white;">
+                    <h4 class="mb-0">
+                        <span class="fas fa-shapes me-2"></span>Traditional Patterns
+                    </h4>
+                </div>
+                <div class="card-body p-4">
+                    <div class="pattern-grid">
+                        <div class="pattern-item" onclick="addPattern('circle')" title="Sacred Circle">
+                            <div class="pattern-icon">○</div>
+                            <small>Circle</small>
+                        </div>
+                        <div class="pattern-item" onclick="addPattern('triangle')" title="Mountain Triangle">
+                            <div class="pattern-icon">△</div>
+                            <small>Triangle</small>
+                        </div>
+                        <div class="pattern-item" onclick="addPattern('square')" title="Earth Square">
+                            <div class="pattern-icon">□</div>
+                            <small>Square</small>
+                        </div>
+                        <div class="pattern-item" onclick="addPattern('diamond')" title="Diamond Shape">
+                            <div class="pattern-icon">◆</div>
+                            <small>Diamond</small>
+                        </div>
+                        <div class="pattern-item" onclick="addPattern('star')" title="Sacred Star">
+                            <div class="pattern-icon">⭐</div>
+                            <small>Star</small>
+                        </div>
+                        <div class="pattern-item" onclick="addPattern('flower')" title="Lotus Flower">
+                            <div class="pattern-icon">🌸</div>
+                            <small>Flower</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- FIXED Color Palette -->
+            <div class="card shadow-lg">
+                <div class="card-header" style="background: var(--gradient-ocean); color: white;">
+                    <h4 class="mb-0">
+                        <span class="fas fa-palette me-2"></span>Traditional Colors
+                    </h4>
+                </div>
+                <div class="card-body p-4">
+                    <div class="color-grid">
+                        <div class="color-item" onclick="setColor('#8B4513')" title="Earth Brown">
+                            <div class="color-circle" style="background: #8B4513;"></div>
+                            <small>Earth</small>
+                        </div>
+                        <div class="color-item" onclick="setColor('#FF4444')" title="Sacred Red">
+                            <div class="color-circle" style="background: #FF4444;"></div>
+                            <small>Sacred</small>
+                        </div>
+                        <div class="color-item" onclick="setColor('#000000')" title="Deep Black">
+                            <div class="color-circle" style="background: #000000;"></div>
+                            <small>Night</small>
+                        </div>
+                        <div class="color-item" onclick="setColor('#FFFFFF')" title="Pure White">
+                            <div class="color-circle" style="background: #FFFFFF; border: 2px solid #ddd;"></div>
+                            <small>Pure</small>
+                        </div>
+                        <div class="color-item" onclick="setColor('#228B22')" title="Nature Green">
+                            <div class="color-circle" style="background: #228B22;"></div>
+                            <small>Nature</small>
+                        </div>
+                        <div class="color-item" onclick="setColor('#4169E1')" title="Sky Blue">
+                            <div class="color-circle" style="background: #4169E1;"></div>
+                            <small>Sky</small>
+                        </div>
+                        <div class="color-item" onclick="setColor('#FFD700')" title="Golden Sun">
+                            <div class="color-circle" style="background: #FFD700;"></div>
+                            <small>Sun</small>
+                        </div>
+                        <div class="color-item" onclick="setColor('#800080')" title="Royal Purple">
+                            <div class="color-circle" style="background: #800080;"></div>
+                            <small>Royal</small>
+                        </div>
+                        <div class="color-item" onclick="setColor('#FF8C00')" title="Sunset Orange">
+                            <div class="color-circle" style="background: #FF8C00;"></div>
+                            <small>Sunset</small>
+                        </div>
+                    </div>
+                    
+                    <!-- Brush Size Control -->
+                    <hr class="my-4">
+                    <h6 class="fw-bold mb-3">Brush Size</h6>
+                    <input type="range" class="form-range" id="brushSize" min="1" max="20" value="5" 
+                           onchange="setBrushSize(this.value)">
+                    <small class="d-block mt-2 text-center">Size: <span id="brushSizeDisplay">5</span>px</small>
+                </div>
+            </div>
         </div>
     </div>
 </div>
 
+<!-- FIXED CSS Styles -->
 <style>
-.pattern-btn, .color-btn {
-    width: 40px;
-    height: 40px;
-    margin: 5px;
-    cursor: pointer;
-    border: 2px solid #ddd;
-    display: inline-block;
+.pattern-grid, .color-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    justify-items: center;
 }
-.color-btn {
+
+.pattern-item, .color-item {
+    text-align: center;
+    cursor: pointer;
+    padding: 0.5rem;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    width: 100%;
+    max-width: 80px;
+}
+
+.pattern-item:hover, .color-item:hover {
+    background: rgba(99, 102, 241, 0.1);
+    transform: scale(1.1);
+}
+
+.pattern-icon {
+    width: 50px;
+    height: 50px;
+    border: 3px solid #ddd;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    margin: 0 auto 0.5rem;
+    background: white;
+    transition: all 0.3s ease;
+}
+
+.pattern-item:hover .pattern-icon {
+    border-color: #6366f1;
+    box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+}
+
+.color-circle {
+    width: 50px;
+    height: 50px;
     border-radius: 50%;
+    margin: 0 auto 0.5rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.color-item:hover .color-circle {
+    transform: scale(1.2);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+.pattern-item small, .color-item small {
+    font-weight: 600;
+    color: #666;
 }
 </style>
 
 <script>
+// Enhanced Art Creator with proper grid functionality
 const canvas = document.getElementById('artCanvas');
 const ctx = canvas.getContext('2d');
 let isDrawing = false;
 let currentTool = 'brush';
 let currentColor = '#000000';
+let brushSize = 5;
 
+// Set proper canvas size
+const resizeCanvas = () => {
+    const rect = canvas.getBoundingClientRect();
+    canvas.style.width = '100%';
+    canvas.style.height = 'auto';
+};
+
+// Event listeners
 canvas.addEventListener('mousedown', startDrawing);
 canvas.addEventListener('mousemove', draw);
 canvas.addEventListener('mouseup', stopDrawing);
+canvas.addEventListener('mouseout', stopDrawing);
+
+// Touch support
+canvas.addEventListener('touchstart', handleTouch, { passive: false });
+canvas.addEventListener('touchmove', handleTouch, { passive: false });
+canvas.addEventListener('touchend', stopDrawing);
+
+function handleTouch(e) {
+    e.preventDefault();
+    const touch = e.touches[0];
+    const rect = canvas.getBoundingClientRect();
+    const mouseEvent = new MouseEvent(
+        e.type === 'touchstart' ? 'mousedown' : 'mousemove',
+        {
+            clientX: touch.clientX,
+            clientY: touch.clientY
+        }
+    );
+    canvas.dispatchEvent(mouseEvent);
+}
 
 function startDrawing(e) {
     isDrawing = true;
@@ -65,12 +248,16 @@ function draw(e) {
     if (!isDrawing) return;
     
     const rect = canvas.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
+    const scaleX = canvas.width / rect.width;
+    const scaleY = canvas.height / rect.height;
+    const x = (e.clientX - rect.left) * scaleX;
+    const y = (e.clientY - rect.top) * scaleY;
     
-    ctx.lineWidth = currentTool === 'brush' ? 3 : 2;
+    ctx.lineWidth = brushSize;
     ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
     ctx.strokeStyle = currentColor;
+    ctx.fillStyle = currentColor;
     
     if (currentTool === 'brush') {
         ctx.lineTo(x, y);
@@ -91,68 +278,186 @@ function stopDrawing() {
 }
 
 function drawWarliPattern(x, y) {
-    // Simple Warli-inspired patterns
+    const size = 20;
     ctx.beginPath();
-    ctx.arc(x, y, 10, 0, 2 * Math.PI);
+    
+    // Main circle
+    ctx.arc(x, y, size, 0, 2 * Math.PI);
     ctx.stroke();
     
-    // Add stick figure
-    ctx.moveTo(x, y - 10);
-    ctx.lineTo(x, y + 10);
-    ctx.moveTo(x - 5, y);
-    ctx.lineTo(x + 5, y);
+    // Stick figure
+    ctx.moveTo(x, y - size);
+    ctx.lineTo(x, y + size);
+    ctx.moveTo(x - size * 0.7, y);
+    ctx.lineTo(x + size * 0.7, y);
+    ctx.moveTo(x - size * 0.7, y + size * 0.7);
+    ctx.lineTo(x, y);
+    ctx.lineTo(x + size * 0.7, y + size * 0.7);
     ctx.stroke();
 }
 
 function drawMadhubaniPattern(x, y) {
-    // Simple Madhubani-inspired flower
+    const size = 18;
     ctx.beginPath();
+    
+    // Flower petals
     for (let i = 0; i < 8; i++) {
         const angle = (i * Math.PI) / 4;
-        const endX = x + Math.cos(angle) * 8;
-        const endY = y + Math.sin(angle) * 8;
+        const endX = x + Math.cos(angle) * size;
+        const endY = y + Math.sin(angle) * size;
         ctx.moveTo(x, y);
         ctx.lineTo(endX, endY);
+        
+        // Petal circles
+        ctx.moveTo(endX + 4, endY);
+        ctx.arc(endX, endY, 4, 0, 2 * Math.PI);
     }
+    
+    // Center circle
+    ctx.moveTo(x + 8, y);
+    ctx.arc(x, y, 8, 0, 2 * Math.PI);
     ctx.stroke();
 }
 
 function setTool(tool) {
     currentTool = tool;
+    
+    // Update button states
+    document.querySelectorAll('[data-tool]').forEach(btn => {
+        btn.classList.remove('active');
+    });
+    document.querySelector(`[data-tool="${tool}"]`).classList.add('active');
 }
 
 function setColor(color) {
     currentColor = color;
+    
+    // Visual feedback for selected color
+    document.querySelectorAll('.color-circle').forEach(circle => {
+        circle.style.transform = 'scale(1)';
+        circle.style.boxShadow = '0 2px 8px rgba(0,0,0,0.1)';
+    });
+    event.target.style.transform = 'scale(1.3)';
+    event.target.style.boxShadow = '0 6px 20px rgba(0,0,0,0.4)';
+}
+
+function setBrushSize(size) {
+    brushSize = parseInt(size);
+    document.getElementById('brushSizeDisplay').textContent = size;
 }
 
 function addPattern(pattern) {
-    // Add predefined patterns to canvas
     const centerX = canvas.width / 2;
     const centerY = canvas.height / 2;
+    const size = 40;
     
     ctx.strokeStyle = currentColor;
-    if (pattern === 'circle') {
-        ctx.beginPath();
-        ctx.arc(centerX, centerY, 20, 0, 2 * Math.PI);
-        ctx.stroke();
-    } else if (pattern === 'triangle') {
-        ctx.beginPath();
-        ctx.moveTo(centerX, centerY - 15);
-        ctx.lineTo(centerX - 15, centerY + 15);
-        ctx.lineTo(centerX + 15, centerY + 15);
-        ctx.closePath();
-        ctx.stroke();
+    ctx.fillStyle = currentColor;
+    ctx.lineWidth = 3;
+    
+    switch(pattern) {
+        case 'circle':
+            ctx.beginPath();
+            ctx.arc(centerX, centerY, size, 0, 2 * Math.PI);
+            ctx.stroke();
+            break;
+            
+        case 'triangle':
+            ctx.beginPath();
+            ctx.moveTo(centerX, centerY - size);
+            ctx.lineTo(centerX - size, centerY + size);
+            ctx.lineTo(centerX + size, centerY + size);
+            ctx.closePath();
+            ctx.stroke();
+            break;
+            
+        case 'square':
+            ctx.strokeRect(centerX - size, centerY - size, size * 2, size * 2);
+            break;
+            
+        case 'diamond':
+            ctx.beginPath();
+            ctx.moveTo(centerX, centerY - size);
+            ctx.lineTo(centerX + size, centerY);
+            ctx.lineTo(centerX, centerY + size);
+            ctx.lineTo(centerX - size, centerY);
+            ctx.closePath();
+            ctx.stroke();
+            break;
+            
+        case 'star':
+            drawStar(centerX, centerY, 5, size, size * 0.5);
+            break;
+            
+        case 'flower':
+            drawFlower(centerX, centerY, size);
+            break;
     }
 }
 
+function drawStar(cx, cy, spikes, outerRadius, innerRadius) {
+    let rot = Math.PI / 2 * 3;
+    let x = cx;
+    let y = cy;
+    const step = Math.PI / spikes;
+
+    ctx.beginPath();
+    ctx.moveTo(cx, cy - outerRadius);
+    
+    for (let i = 0; i < spikes; i++) {
+        x = cx + Math.cos(rot) * outerRadius;
+        y = cy + Math.sin(rot) * outerRadius;
+        ctx.lineTo(x, y);
+        rot += step;
+
+        x = cx + Math.cos(rot) * innerRadius;
+        y = cy + Math.sin(rot) * innerRadius;
+        ctx.lineTo(x, y);
+        rot += step;
+    }
+    
+    ctx.lineTo(cx, cy - outerRadius);
+    ctx.closePath();
+    ctx.stroke();
+}
+
+function drawFlower(cx, cy, radius) {
+    // Flower petals
+    for (let i = 0; i < 6; i++) {
+        const angle = (i * Math.PI) / 3;
+        const x = cx + Math.cos(angle) * radius;
+        const y = cy + Math.sin(angle) * radius;
+        
+        ctx.beginPath();
+        ctx.arc(x, y, radius * 0.4, 0, 2 * Math.PI);
+        ctx.stroke();
+    }
+    
+    // Center
+    ctx.beginPath();
+    ctx.arc(cx, cy, radius * 0.3, 0, 2 * Math.PI);
+    ctx.fill();
+}
+
 function clearCanvas() {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    const result = confirm('🎨 Clear the entire canvas?\n\nThis will erase all your beautiful artwork!');
+    if (result) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
 }
 
 function saveArtwork() {
-    const imageData = canvas.toDataURL();
-    // Send to Django backend to save
-    fetch('/save-canvas-art/', {
+    const title = prompt('🎨 Name your masterpiece:', 'My Folk Art Creation');
+    if (!title) return;
+    
+    const imageData = canvas.toDataURL('image/png', 0.95);
+    const saveBtn = event.target;
+    const originalText = saveBtn.innerHTML;
+    
+    saveBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Saving your masterpiece...';
+    saveBtn.disabled = true;
+    
+    fetch('{% url "save_canvas_art" %}', {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json',
@@ -160,14 +465,31 @@ function saveArtwork() {
         },
         body: JSON.stringify({
             image_data: imageData,
-            title: prompt('Enter artwork title:') || 'Canvas Art'
+            title: title
         })
-    }).then(response => {
-        if (response.ok) {
-            alert('Artwork saved successfully!');
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            alert('🎉 Masterpiece saved successfully!\n\nYour artwork is now part of our gallery!');
+            window.location.href = '/artwork/' + data.artwork_id + '/';
+        } else {
+            alert('😔 Unable to save your artwork.\n\nPlease try again or check your connection.');
         }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        alert('😔 Something went wrong while saving.\n\nPlease try again.');
+    })
+    .finally(() => {
+        saveBtn.innerHTML = originalText;
+        saveBtn.disabled = false;
     });
 }
+
+// Initialize
+resizeCanvas();
+window.addEventListener('resize', resizeCanvas);
 </script>
 
 {% csrf_token %}

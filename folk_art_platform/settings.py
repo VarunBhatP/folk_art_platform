@@ -66,3 +66,15 @@ MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+# In settings.py, update the STATICFILES_DIRS
+STATICFILES_DIRS = [
+    # BASE_DIR / 'static',  # Comment this out or create the directory
+]
+
+# Keep these
+STATIC_URL = '/static/'
+STATIC_ROOT = BASE_DIR / 'staticfiles'
+MEDIA_URL = '/media/'
+MEDIA_ROOT = BASE_DIR / 'media'
+

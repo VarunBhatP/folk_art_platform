@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container">
+    <h2>Upload Artwork - SIMPLE TEST</h2>
+    
+    <form method="post" enctype="multipart/form-data" action="{% url 'upload_artwork' %}">
+        {% csrf_token %}
+        
+        <div class="mb-3">
+            <label>Title:</label>
+            <input type="text" name="title" class="form-control" required>
+        </div>
+        
+        <div class="mb-3">
+            <label>Description:</label>
+            <textarea name="description" class="form-control" required></textarea>
+        </div>
+        
+        <div class="mb-3">
+            <label>Art Form:</label>
+            <select name="art_form" class="form-control" required>
+                <option value="">Select Art Form</option>
+                <option value="warli">Warli</option>
+                <option value="madhubani">Madhubani</option>
+                <option value="other">Other</option>
+            </select>
+        </div>
+        
+        <div class="mb-3">
+            <label>Image:</label>
+            <input type="file" name="image" class="form-control" required>
+        </div>
+        
+        <div class="mb-3">
+            <label>Price (₹):</label>
+            <input type="number" name="price" step="0.01" class="form-control" value="0">
+        </div>
+        
+        <div class="mb-3">
+            <input type="checkbox" name="is_for_sale" id="sale">
+            <label for="sale">Available for Sale</label>
+        </div>
+        
+        <button type="submit" class="btn btn-primary">UPLOAD ARTWORK</button>
+    </form>
+</div>
+{% endblock %}

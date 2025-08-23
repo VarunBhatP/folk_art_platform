@@ -2,11 +2,13 @@ from django.contrib import admin
 from django.urls import path, include
 from django.conf import settings
 from django.conf.urls.static import static
+from artists.views import CustomLogoutView
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', include('artists.urls')),
-    path('accounts/', include('django.contrib.auth.urls')),  # This includes logout
+    path('accounts/', include('django.contrib.auth.urls')),
+    path('logout/', CustomLogoutView.as_view(), name='logout'),
 ]
 
 if settings.DEBUG:

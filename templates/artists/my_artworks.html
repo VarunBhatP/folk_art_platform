@@ -4,39 +4,53 @@
 
 {% block content %}
 <div class="container">
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <h2><i class="fas fa-images me-2"></i>My Artworks</h2>
-        <a href="{% url 'upload_artwork' %}" class="btn btn-primary">
-            <i class="fas fa-plus me-2"></i>Upload New Artwork
+    <div class="d-flex justify-content-between align-items-center mb-5">
+        <div>
+            <h1 class="display-5 display-font fw-bold mb-2">
+                <span class="icon fas fa-images" data-icon="🖼️"></span>&nbsp;My Artworks
+            </h1>
+            <p class="text-muted">Manage and showcase your traditional folk art</p>
+        </div>
+        <a href="{% url 'upload_artwork' %}" class="btn btn-primary btn-lg">
+            <span class="icon fas fa-plus" data-icon="➕"></span>&nbsp;Upload New Artwork
         </a>
     </div>
     
     <!-- Stats Cards -->
-    <div class="row mb-4">
-        <div class="col-md-4">
-            <div class="card bg-primary text-white">
-                <div class="card-body text-center">
-                    <i class="fas fa-images fa-2x mb-2"></i>
-                    <h4>{{ total_artworks }}</h4>
-                    <small>Total Artworks</small>
+    <div class="row mb-5">
+        <div class="col-md-3 col-sm-6 mb-3">
+            <div class="card text-center h-100" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+                <div class="card-body">
+                    <span class="icon fas fa-images" data-icon="🖼️" style="font-size: 2rem;"></span>
+                    <h3 class="mt-3 mb-1">{{ total_artworks }}</h3>
+                    <small class="opacity-75">Total Artworks</small>
                 </div>
             </div>
         </div>
-        <div class="col-md-4">
-            <div class="card bg-success text-white">
-                <div class="card-body text-center">
-                    <i class="fas fa-eye fa-2x mb-2"></i>
-                    <h4>{{ total_views }}</h4>
-                    <small>Total Views</small>
+        <div class="col-md-3 col-sm-6 mb-3">
+            <div class="card text-center h-100" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: white;">
+                <div class="card-body">
+                    <span class="icon fas fa-eye" data-icon="👁️" style="font-size: 2rem;"></span>
+                    <h3 class="mt-3 mb-1">{{ total_views }}</h3>
+                    <small class="opacity-75">Total Views</small>
                 </div>
             </div>
         </div>
-        <div class="col-md-4">
-            <div class="card bg-info text-white">
-                <div class="card-body text-center">
-                    <i class="fas fa-comments fa-2x mb-2"></i>
-                    <h4>{{ total_comments }}</h4>
-                    <small>Total Comments</small>
+        <div class="col-md-3 col-sm-6 mb-3">
+            <div class="card text-center h-100" style="background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); color: white;">
+                <div class="card-body">
+                    <span class="icon fas fa-comments" data-icon="💬" style="font-size: 2rem;"></span>
+                    <h3 class="mt-3 mb-1">{{ total_comments }}</h3>
+                    <small class="opacity-75">Total Comments</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 col-sm-6 mb-3">
+            <div class="card text-center h-100" style="background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%); color: white;">
+                <div class="card-body">
+                    <span class="icon fas fa-star" data-icon="⭐" style="font-size: 2rem;"></span>
+                    <h3 class="mt-3 mb-1">{% if total_artworks >= 3 %}✓{% else %}{{ total_artworks }}/3{% endif %}</h3>
+                    <small class="opacity-75">Verification Status</small>
                 </div>
             </div>
         </div>
@@ -45,47 +59,75 @@
     <!-- Artworks Grid -->
     <div class="row">
         {% for artwork in artworks %}
-            <div class="col-md-6 col-lg-4 mb-4">
-                <div class="card art-card shadow-sm">
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="card art-card h-100">
                     {% if artwork.image %}
-                        <img src="{{ artwork.image.url }}" class="card-img-top" style="height: 200px; object-fit: cover;">
-                    {% endif %}
-                    <div class="card-body">
-                        <h6 class="card-title">{{ artwork.title }}</h6>
-                        <p class="card-text small">{{ artwork.description|truncatewords:10 }}</p>
-                        <div class="d-flex justify-content-between align-items-center mb-2">
-                            <span class="badge bg-primary">{{ artwork.get_art_form_display }}</span>
-                            <small class="text-muted">
-                                <i class="fas fa-eye me-1"></i>{{ artwork.views }}
-                                <i class="fas fa-comments ms-2 me-1"></i>{{ artwork.comments.count }}
-                            </small>
+                        <div class="position-relative">
+                            <img src="{{ artwork.image.url }}" class="card-img-top" style="height: 250px; object-fit: cover;">
+                            <div class="position-absolute top-0 start-0 m-3">
+                                <span class="badge bg-primary">{{ artwork.get_art_form_display }}</span>
+                            </div>
                         </div>
+                    {% endif %}
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title fw-bold">{{ artwork.title }}</h5>
+                        <p class="card-text text-muted flex-grow-1">{{ artwork.description|truncatewords:15 }}</p>
+                        
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <small class="text-muted">
+                                <span class="icon fas fa-calendar" data-icon="📅"></span>&nbsp;{{ artwork.created_at|date:"M d, Y" }}
+                            </small>
+                            <div class="d-flex gap-3">
+                                <small class="text-muted">
+                                    <span class="icon fas fa-eye" data-icon="👁️"></span>&nbsp;{{ artwork.views }}
+                                </small>
+                                <small class="text-muted">
+                                    <span class="icon fas fa-comments" data-icon="💬"></span>&nbsp;{{ artwork.comments.count }}
+                                </small>
+                            </div>
+                        </div>
+                        
                         <div class="d-flex gap-2">
-                            <a href="{% url 'artwork_detail' artwork.pk %}" class="btn btn-outline-primary btn-sm">
-                                <i class="fas fa-eye me-1"></i>View
+                            <a href="{% url 'artwork_detail' artwork.pk %}" class="btn btn-outline-primary btn-sm flex-fill">
+                                <span class="icon fas fa-eye" data-icon="👁️"></span>&nbsp;View
                             </a>
                             <a href="{% url 'edit_artwork' artwork.pk %}" class="btn btn-outline-secondary btn-sm">
-                                <i class="fas fa-edit me-1"></i>Edit
+                                <span class="icon fas fa-edit" data-icon="✏️"></span>
                             </a>
-                            <a href="{% url 'delete_artwork' artwork.pk %}" class="btn btn-outline-danger btn-sm">
-                                <i class="fas fa-trash me-1"></i>Delete
-                            </a>
+                            <button type="button" class="btn btn-outline-danger btn-sm" onclick="confirmDelete('{{ artwork.pk }}', '{{ artwork.title|escapejs }}')">
+                                <span class="icon fas fa-trash" data-icon="🗑️"></span>
+                            </button>
                         </div>
+                        
+                        <!-- Hidden Delete Form (FIXED LINE ~124) -->
+                        <form id="delete-form-{{ artwork.pk }}" method="post" action="{% url 'delete_artwork' artwork.pk %}" style="display: none;">
+                            {% csrf_token %}
+                        </form>
                     </div>
                 </div>
             </div>
         {% empty %}
             <div class="col-12">
-                <div class="alert alert-info text-center">
-                    <i class="fas fa-images fa-3x mb-3 text-muted"></i>
-                    <h4>No artworks yet</h4>
-                    <p>Start sharing your beautiful folk art with the world!</p>
-                    <a href="{% url 'upload_artwork' %}" class="btn btn-primary">
-                        <i class="fas fa-upload me-2"></i>Upload Your First Artwork
-                    </a>
+                <div class="card text-center py-5" style="background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);">
+                    <div class="card-body">
+                        <span class="icon fas fa-images" data-icon="🖼️" style="font-size: 4rem; color: #cbd5e1;"></span>
+                        <h4 class="mt-4 mb-3">No artworks yet!</h4>
+                        <p class="text-muted mb-4">Start sharing your beautiful folk art with the world!</p>
+                        <a href="{% url 'upload_artwork' %}" class="btn btn-primary btn-lg">
+                            <span class="icon fas fa-upload" data-icon="⬆️"></span>&nbsp;Upload Your First Artwork
+                        </a>
+                    </div>
                 </div>
             </div>
         {% endfor %}
     </div>
 </div>
+
+<script>
+function confirmDelete(artworkId, artworkTitle) {
+    if (confirm(`Are you sure you want to delete "${artworkTitle}"?\n\nThis action cannot be undone.`)) {
+        document.getElementById('delete-form-' + artworkId).submit();
+    }
+}
+</script>
 {% endblock %}

@@ -6,66 +6,78 @@
 <div class="container">
     <div class="row justify-content-center">
         <div class="col-md-8">
-            <div class="card shadow">
-                <div class="card-header bg-primary text-white">
-                    <h3 class="mb-0"><i class="fas fa-upload me-2"></i>Upload Your Artwork</h3>
+            <div class="card shadow-lg">
+                <div class="card-header bg-primary text-white p-4">
+                    <h2 class="mb-2">
+                        <span class="fas fa-upload me-3"></span>Upload Your Artwork
+                    </h2>
+                    <p class="mb-0">Share your traditional folk art with the world</p>
                 </div>
-                <div class="card-body">
-                    <form method="post" enctype="multipart/form-data">
+                <div class="card-body p-4">
+                    <form method="post" action="{% url 'upload_artwork' %}" enctype="multipart/form-data">
                         {% csrf_token %}
                         
                         <div class="mb-3">
-                            <label for="{{ form.title.id_for_label }}" class="form-label">
-                                <i class="fas fa-heading me-2"></i>Title
+                            <label for="id_title" class="form-label fw-semibold">
+                                <span class="fas fa-heading me-2"></span>Artwork Title *
                             </label>
-                            {{ form.title }}
+                            <input type="text" name="title" id="id_title" class="form-control" required 
+                                   placeholder="Enter artwork title">
                         </div>
                         
                         <div class="mb-3">
-                            <label for="{{ form.description.id_for_label }}" class="form-label">
-                                <i class="fas fa-align-left me-2"></i>Description
+                            <label for="id_description" class="form-label fw-semibold">
+                                <span class="fas fa-align-left me-2"></span>Description *
                             </label>
-                            {{ form.description }}
+                            <textarea name="description" id="id_description" class="form-control" rows="4" required 
+                                      placeholder="Describe your artwork"></textarea>
                         </div>
                         
                         <div class="mb-3">
-                            <label for="{{ form.art_form.id_for_label }}" class="form-label">
-                                <i class="fas fa-palette me-2"></i>Art Form
+                            <label for="id_art_form" class="form-label fw-semibold">
+                                <span class="fas fa-palette me-2"></span>Folk Art Form *
                             </label>
-                            {{ form.art_form }}
+                            <select name="art_form" id="id_art_form" class="form-control" required>
+                                <option value="">Select Art Form</option>
+                                <option value="warli">Warli</option>
+                                <option value="madhubani">Madhubani</option>
+                                <option value="pithora">Pithora</option>
+                                <option value="other">Other Folk Art</option>
+                            </select>
                         </div>
                         
                         <div class="mb-3">
-                            <label for="{{ form.image.id_for_label }}" class="form-label">
-                                <i class="fas fa-image me-2"></i>Image
+                            <label for="id_image" class="form-label fw-semibold">
+                                <span class="fas fa-image me-2"></span>Artwork Image *
                             </label>
-                            {{ form.image }}
-                            <div class="form-text">Upload a high-quality image of your artwork.</div>
+                            <input type="file" name="image" id="id_image" class="form-control" 
+                                   accept="image/*" required>
                         </div>
                         
                         <div class="row">
                             <div class="col-md-6 mb-3">
-                                <label for="{{ form.price.id_for_label }}" class="form-label">
-                                    <i class="fas fa-rupee-sign me-2"></i>Price (Optional)
+                                <label for="id_price" class="form-label fw-semibold">
+                                    <span class="fas fa-rupee-sign me-2"></span>Price (₹)
                                 </label>
-                                {{ form.price }}
+                                <input type="number" name="price" id="id_price" class="form-control" 
+                                       step="0.01" min="0" value="0" placeholder="0.00">
                             </div>
                             <div class="col-md-6 mb-3">
                                 <div class="form-check mt-4">
-                                    {{ form.is_for_sale }}
-                                    <label class="form-check-label" for="{{ form.is_for_sale.id_for_label }}">
-                                        Available for Sale
+                                    <input type="checkbox" name="is_for_sale" id="id_is_for_sale" class="form-check-input">
+                                    <label class="form-check-label fw-semibold" for="id_is_for_sale">
+                                        <span class="fas fa-store me-2"></span>Available for Sale
                                     </label>
                                 </div>
                             </div>
                         </div>
                         
-                        <div class="d-flex justify-content-between">
-                            <a href="{% url 'gallery' %}" class="btn btn-secondary">
-                                <i class="fas fa-arrow-left me-2"></i>Cancel
+                        <div class="d-flex justify-content-between pt-3">
+                            <a href="{% url 'gallery' %}" class="btn btn-outline-secondary btn-lg">
+                                <span class="fas fa-arrow-left me-2"></span>Cancel
                             </a>
-                            <button type="submit" class="btn btn-primary">
-                                <i class="fas fa-upload me-2"></i>Upload Artwork
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <span class="fas fa-upload me-2"></span>Upload Artwork
                             </button>
                         </div>
                     </form>

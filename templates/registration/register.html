@@ -5,103 +5,124 @@
 {% block content %}
 <div class="container">
     <div class="row justify-content-center">
-        <div class="col-md-8 col-lg-6">
-            <div class="card shadow">
+        <div class="col-md-6">
+            <div class="card shadow-lg">
+                <div class="card-header bg-primary text-white p-4">
+                    <h2 class="mb-2">
+                        <span class="fas fa-user-plus me-3"></span>Join Folk Art Platform
+                    </h2>
+                    <p class="mb-0">Create your artist account</p>
+                </div>
                 <div class="card-body p-4">
-                    <div class="text-center mb-4">
-                        <h2><i class="fas fa-user-plus text-primary me-2"></i>Join Folk Art Platform</h2>
-                        <p class="text-muted">Start your journey as a folk artist today</p>
-                    </div>
-                    
-                    <form method="post">
+                    <!-- CRITICAL: Form with proper action -->
+                    <form method="post" action="{% url 'register' %}">
                         {% csrf_token %}
                         
-                        <div class="row">
-                            <div class="col-md-6 mb-3">
-                                <label for="id_first_name" class="form-label">
-                                    <i class="fas fa-user me-2"></i>First Name
-                                </label>
-                                <input type="text" class="form-control" name="first_name" id="id_first_name" 
-                                       value="{% if form.first_name.value %}{{ form.first_name.value }}{% endif %}" required>
-                                {% if form.first_name.errors %}
-                                    <div class="text-danger mt-1">{{ form.first_name.errors.0 }}</div>
-                                {% endif %}
-                            </div>
-                            <div class="col-md-6 mb-3">
-                                <label for="id_last_name" class="form-label">
-                                    <i class="fas fa-user me-2"></i>Last Name
-                                </label>
-                                <input type="text" class="form-control" name="last_name" id="id_last_name" 
-                                       value="{% if form.last_name.value %}{{ form.last_name.value }}{% endif %}" required>
-                                {% if form.last_name.errors %}
-                                    <div class="text-danger mt-1">{{ form.last_name.errors.0 }}</div>
-                                {% endif %}
-                            </div>
-                        </div>
-                        
+                        <!-- Username Field -->
                         <div class="mb-3">
-                            <label for="id_username" class="form-label">
-                                <i class="fas fa-at me-2"></i>Username
+                            <label for="id_username" class="form-label fw-semibold">
+                                <span class="fas fa-user me-2"></span>Username *
                             </label>
-                            <input type="text" class="form-control" name="username" id="id_username" 
-                                   value="{% if form.username.value %}{{ form.username.value }}{% endif %}" required>
+                            <input type="text" name="username" id="id_username" class="form-control" 
+                                   value="{{ form.username.value|default:'' }}" required>
                             {% if form.username.errors %}
-                                <div class="text-danger mt-1">{{ form.username.errors.0 }}</div>
+                                <div class="text-danger mt-1">
+                                    {% for error in form.username.errors %}
+                                        <small>{{ error }}</small><br>
+                                    {% endfor %}
+                                </div>
                             {% endif %}
                         </div>
                         
+                        <!-- First Name Field -->
                         <div class="mb-3">
-                            <label for="id_email" class="form-label">
-                                <i class="fas fa-envelope me-2"></i>Email Address
+                            <label for="id_first_name" class="form-label fw-semibold">
+                                <span class="fas fa-id-badge me-2"></span>First Name *
                             </label>
-                            <input type="email" class="form-control" name="email" id="id_email" 
-                                   value="{% if form.email.value %}{{ form.email.value }}{% endif %}" required>
+                            <input type="text" name="first_name" id="id_first_name" class="form-control" 
+                                   value="{{ form.first_name.value|default:'' }}" required>
+                            {% if form.first_name.errors %}
+                                <div class="text-danger mt-1">
+                                    {% for error in form.first_name.errors %}
+                                        <small>{{ error }}</small><br>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                        
+                        <!-- Last Name Field -->
+                        <div class="mb-3">
+                            <label for="id_last_name" class="form-label fw-semibold">
+                                <span class="fas fa-id-badge me-2"></span>Last Name *
+                            </label>
+                            <input type="text" name="last_name" id="id_last_name" class="form-control" 
+                                   value="{{ form.last_name.value|default:'' }}" required>
+                            {% if form.last_name.errors %}
+                                <div class="text-danger mt-1">
+                                    {% for error in form.last_name.errors %}
+                                        <small>{{ error }}</small><br>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                        
+                        <!-- Email Field -->
+                        <div class="mb-3">
+                            <label for="id_email" class="form-label fw-semibold">
+                                <span class="fas fa-envelope me-2"></span>Email Address *
+                            </label>
+                            <input type="email" name="email" id="id_email" class="form-control" 
+                                   value="{{ form.email.value|default:'' }}" required>
                             {% if form.email.errors %}
-                                <div class="text-danger mt-1">{{ form.email.errors.0 }}</div>
+                                <div class="text-danger mt-1">
+                                    {% for error in form.email.errors %}
+                                        <small>{{ error }}</small><br>
+                                    {% endfor %}
+                                </div>
                             {% endif %}
                         </div>
                         
+                        <!-- Password Field -->
                         <div class="mb-3">
-                            <label for="id_password1" class="form-label">
-                                <i class="fas fa-lock me-2"></i>Password
+                            <label for="id_password1" class="form-label fw-semibold">
+                                <span class="fas fa-lock me-2"></span>Password *
                             </label>
-                            <input type="password" class="form-control" name="password1" id="id_password1" required>
+                            <input type="password" name="password1" id="id_password1" class="form-control" required>
                             {% if form.password1.errors %}
-                                <div class="text-danger mt-1">{{ form.password1.errors.0 }}</div>
+                                <div class="text-danger mt-1">
+                                    {% for error in form.password1.errors %}
+                                        <small>{{ error }}</small><br>
+                                    {% endfor %}
+                                </div>
                             {% endif %}
                         </div>
                         
+                        <!-- Confirm Password Field -->
                         <div class="mb-3">
-                            <label for="id_password2" class="form-label">
-                                <i class="fas fa-lock me-2"></i>Confirm Password
+                            <label for="id_password2" class="form-label fw-semibold">
+                                <span class="fas fa-lock me-2"></span>Confirm Password *
                             </label>
-                            <input type="password" class="form-control" name="password2" id="id_password2" required>
+                            <input type="password" name="password2" id="id_password2" class="form-control" required>
                             {% if form.password2.errors %}
-                                <div class="text-danger mt-1">{{ form.password2.errors.0 }}</div>
+                                <div class="text-danger mt-1">
+                                    {% for error in form.password2.errors %}
+                                        <small>{{ error }}</small><br>
+                                    {% endfor %}
+                                </div>
                             {% endif %}
                         </div>
                         
-                        {% if form.non_field_errors %}
-                            <div class="alert alert-danger">
-                                <i class="fas fa-exclamation-triangle me-2"></i>
-                                {{ form.non_field_errors.0 }}
-                            </div>
-                        {% endif %}
-                        
+                        <!-- Submit Button -->
                         <div class="d-grid">
                             <button type="submit" class="btn btn-primary btn-lg">
-                                <i class="fas fa-user-plus me-2"></i>Create Account
+                                <span class="fas fa-user-plus me-2"></span>Create Account
                             </button>
                         </div>
+                        
+                        <div class="text-center mt-3">
+                            <p>Already have an account? <a href="{% url 'login' %}">Login here</a></p>
+                        </div>
                     </form>
-                    
-                    <div class="text-center mt-3">
-                        <p class="mb-0">Already have an account? 
-                            <a href="{% url 'login' %}" class="text-decoration-none">
-                                <i class="fas fa-sign-in-alt me-1"></i>Login here
-                            </a>
-                        </p>
-                    </div>
                 </div>
             </div>
         </div>

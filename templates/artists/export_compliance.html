@@ -1,0 +1,120 @@
+{% extends 'base.html' %}
+
+{% block title %}Export Compliance - Folk Art Platform{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="card shadow-lg">
+                <div class="card-header text-white p-4" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%);">
+                    <h2 class="display-font mb-2">
+                        <span class="fas fa-globe me-3"></span>Export Compliance Center
+                    </h2>
+                    <p class="mb-0 opacity-90">Make your handicrafts Export Ready for international markets</p>
+                </div>
+                
+                <div class="card-body p-5">
+                    {% if is_export_ready %}
+                        <div class="alert alert-success border-0 shadow-sm mb-5">
+                            <div class="d-flex align-items-center">
+                                <div class="me-4" style="font-size: 3rem;">🏆</div>
+                                <div>
+                                    <h4 class="alert-heading mb-2">Export Ready Certification Achieved!</h4>
+                                    <p class="mb-0">Your products meet international export standards and are ready for global markets. You can now showcase this certification to international buyers.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="text-center mb-4">
+                            <div class="badge bg-success px-4 py-3" style="font-size: 1.2rem;">
+                                <span class="fas fa-check-circle me-2"></span>EXPORT READY CERTIFIED
+                            </div>
+                        </div>
+                    {% else %}
+                        {% if not is_verified_artist %}
+                            <div class="alert alert-warning border-0 shadow-sm mb-4">
+                                <h5><span class="fas fa-exclamation-triangle me-2"></span>Verification Required</h5>
+                                <p class="mb-0">You need to be a verified artist (3+ artworks) before applying for Export Ready certification. <a href="{% url 'upload_artwork' %}">Upload more artworks</a> to get verified first.</p>
+                            </div>
+                        {% endif %}
+                        
+                        <div class="mb-5">
+                            <h3 class="display-6 display-font mb-4 text-gradient">International Export Compliance Checklist</h3>
+                            <p class="lead text-muted mb-4">Follow these guidelines based on international handicraft export standards to make your products Export Ready.</p>
+                            
+                            <div class="row g-4">
+                                {% for item in checklist %}
+                                    <div class="col-md-6">
+                                        <div class="card h-100 border-0" style="background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);">
+                                            <div class="card-body p-4">
+                                                <div class="d-flex align-items-start mb-3">
+                                                    <div class="me-3 mt-1">
+                                                        <div class="rounded-circle bg-primary d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                                                            <span class="fas fa-check text-white"></span>
+                                                        </div>
+                                                    </div>
+                                                    <div class="flex-grow-1">
+                                                        <h5 class="fw-bold mb-2">{{ item.item }}</h5>
+                                                        <p class="text-muted mb-0 small">{{ item.description }}</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        
+                        {% if is_verified_artist and not compliance_done %}
+                            <div class="text-center">
+                                <form method="post">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn btn-success btn-lg">
+                                        <span class="fas fa-certificate me-2"></span>Mark as Export Ready
+                                    </button>
+                                </form>
+                                <small class="text-muted mt-2 d-block">By clicking this, you confirm that your products meet all the above compliance standards</small>
+                            </div>
+                        {% endif %}
+                    {% endif %}
+                    
+                    <!-- Export Guidelines Section -->
+                    <div class="mt-5 pt-5 border-top">
+                        <h4 class="display-font mb-4">📚 Export Guidelines & Resources</h4>
+                        <div class="row g-4">
+                            <div class="col-md-4">
+                                <div class="card border-0 shadow-sm">
+                                    <div class="card-body text-center p-4">
+                                        <div style="font-size: 2.5rem; margin-bottom: 1rem;">📋</div>
+                                        <h6 class="fw-bold">Documentation Guide</h6>
+                                        <small class="text-muted">Required export documents and certificates</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="card border-0 shadow-sm">
+                                    <div class="card-body text-center p-4">
+                                        <div style="font-size: 2.5rem; margin-bottom: 1rem;">📦</div>
+                                        <h6 class="fw-bold">Packaging Standards</h6>
+                                        <small class="text-muted">International shipping and protection requirements</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="card border-0 shadow-sm">
+                                    <div class="card-body text-center p-4">
+                                        <div style="font-size: 2.5rem; margin-bottom: 1rem;">🌍</div>
+                                        <h6 class="fw-bold">Market Research</h6>
+                                        <small class="text-muted">Target markets and buyer preferences</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

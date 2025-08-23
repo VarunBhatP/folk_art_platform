@@ -4,61 +4,98 @@
 
 {% block content %}
 <div class="container">
-    <div class="row">
-        <div class="col-md-8 mx-auto">
-            <div class="card shadow">
-                <div class="card-header bg-primary text-white">
-                    <h3 class="mb-0"><i class="fas fa-user-circle me-2"></i>My Profile</h3>
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-lg">
+                <div class="card-header bg-success text-white p-4">
+                    <h2 class="mb-2">
+                        <span class="fas fa-user-circle me-3"></span>My Profile
+                    </h2>
+                    <p class="mb-0">Manage your artist profile information</p>
                 </div>
-                <div class="card-body">
-                    <form method="post" enctype="multipart/form-data">
+                <div class="card-body p-4">
+                    <!-- CRITICAL: Form with proper action -->
+                    <form method="post" action="{% url 'profile' %}" enctype="multipart/form-data">
                         {% csrf_token %}
                         
-                        <div class="text-center mb-4">
-                            {% if artist_profile.profile_image %}
-                                <img src="{{ artist_profile.profile_image.url }}" class="rounded-circle" width="120" height="120" style="object-fit: cover;">
-                            {% else %}
-                                <div class="bg-secondary rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 120px; height: 120px;">
-                                    <i class="fas fa-user text-white fa-3x"></i>
+                        <!-- Bio Field -->
+                        <div class="mb-3">
+                            <label for="id_bio" class="form-label fw-semibold">
+                                <span class="fas fa-quote-left me-2"></span>Bio
+                            </label>
+                            <textarea name="bio" id="id_bio" class="form-control" rows="4" 
+                                      placeholder="Tell us about yourself and your art">{{ profile_form.bio.value|default:'' }}</textarea>
+                            {% if profile_form.bio.errors %}
+                                <div class="text-danger mt-1">
+                                    {% for error in profile_form.bio.errors %}
+                                        <small>{{ error }}</small><br>
+                                    {% endfor %}
                                 </div>
                             {% endif %}
                         </div>
                         
+                        <!-- Location Field -->
                         <div class="mb-3">
-                            <label for="{{ profile_form.profile_image.id_for_label }}" class="form-label">
-                                <i class="fas fa-image me-2"></i>Profile Image
+                            <label for="id_location" class="form-label fw-semibold">
+                                <span class="fas fa-map-marker-alt me-2"></span>Location
                             </label>
-                            {{ profile_form.profile_image }}
+                            <input type="text" name="location" id="id_location" class="form-control" 
+                                   value="{{ profile_form.location.value|default:'' }}" placeholder="Your city or region">
+                            {% if profile_form.location.errors %}
+                                <div class="text-danger mt-1">
+                                    {% for error in profile_form.location.errors %}
+                                        <small>{{ error }}</small><br>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
                         </div>
                         
+                        <!-- Art Forms Field -->
                         <div class="mb-3">
-                            <label for="{{ profile_form.bio.id_for_label }}" class="form-label">
-                                <i class="fas fa-user-edit me-2"></i>Bio
+                            <label for="id_art_forms" class="form-label fw-semibold">
+                                <span class="fas fa-palette me-2"></span>Art Forms Specialization
                             </label>
-                            {{ profile_form.bio }}
+                            <input type="text" name="art_forms" id="id_art_forms" class="form-control" 
+                                   value="{{ profile_form.art_forms.value|default:'' }}" 
+                                   placeholder="e.g., Warli, Madhubani, Pithora">
+                            {% if profile_form.art_forms.errors %}
+                                <div class="text-danger mt-1">
+                                    {% for error in profile_form.art_forms.errors %}
+                                        <small>{{ error }}</small><br>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
                         </div>
                         
+                        <!-- Profile Image Field -->
                         <div class="mb-3">
-                            <label for="{{ profile_form.location.id_for_label }}" class="form-label">
-                                <i class="fas fa-map-marker-alt me-2"></i>Location
+                            <label for="id_profile_image" class="form-label fw-semibold">
+                                <span class="fas fa-image me-2"></span>Profile Image
                             </label>
-                            {{ profile_form.location }}
+                            <input type="file" name="profile_image" id="id_profile_image" class="form-control" 
+                                   accept="image/*">
+                            {% if profile_form.profile_image.errors %}
+                                <div class="text-danger mt-1">
+                                    {% for error in profile_form.profile_image.errors %}
+                                        <small>{{ error }}</small><br>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                            {% if artist_profile.profile_image %}
+                                <div class="mt-2">
+                                    <small class="text-muted">Current image:</small><br>
+                                    <img src="{{ artist_profile.profile_image.url }}" alt="Profile" class="img-thumbnail" style="max-width: 100px;">
+                                </div>
+                            {% endif %}
                         </div>
                         
-                        <div class="mb-3">
-                            <label for="{{ profile_form.art_forms.id_for_label }}" class="form-label">
-                                <i class="fas fa-palette me-2"></i>Art Forms
-                            </label>
-                            {{ profile_form.art_forms }}
-                            <div class="form-text">e.g., Warli, Madhubani, Pithora</div>
-                        </div>
-                        
-                        <div class="d-flex justify-content-between">
-                            <a href="{% url 'my_artworks' %}" class="btn btn-secondary">
-                                <i class="fas fa-images me-2"></i>My Artworks
+                        <!-- Submit Button -->
+                        <div class="d-flex justify-content-between pt-3">
+                            <a href="{% url 'my_artworks' %}" class="btn btn-outline-secondary btn-lg">
+                                <span class="fas fa-arrow-left me-2"></span>Back to My Artworks
                             </a>
-                            <button type="submit" class="btn btn-primary">
-                                <i class="fas fa-save me-2"></i>Update Profile
+                            <button type="submit" class="btn btn-success btn-lg">
+                                <span class="fas fa-save me-2"></span>Update Profile
                             </button>
                         </div>
                     </form>
