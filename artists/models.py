@@ -51,3 +51,19 @@ class Comment(models.Model):
     
     def __str__(self):
         return f'Comment by {self.user.username} on {self.artwork.title}'
+
+class ArtworkInteraction(models.Model):
+    user = models.ForeignKey(User, on_delete=models.CASCADE)
+    artwork = models.ForeignKey(Artwork, on_delete=models.CASCADE)
+    interaction_type = models.CharField(max_length=20, choices=[
+        ('view', 'View'),
+        ('like', 'Like'),
+        ('comment', 'Comment'),
+        ('share', 'Share')
+    ])
+    created_at = models.DateTimeField(auto_now_add=True)
+
+class ArtworkTag(models.Model):
+    artwork = models.ForeignKey(Artwork, on_delete=models.CASCADE, related_name='tags')
+    tag = models.CharField(max_length=50)
+    confidence = models.FloatField(default=1.0)  # AI confidence score
