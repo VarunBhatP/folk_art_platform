@@ -4,9 +4,9 @@ import dj_database_url
 from dotenv import load_dotenv
 
 # Load variables from .env if present
-load_dotenv(Path(_file_).resolve().parent.parent / '.env')
+load_dotenv(Path(__file__).resolve().parent.parent / '.env')
 
-BASE_DIR = Path(_file_).resolve().parent.parent
+BASE_DIR = Path(__file__).resolve().parent.parent
 
 SECRET_KEY = os.getenv('DJANGO_SECRET_KEY', 'django-insecure-placeholder')
 DEBUG = os.getenv('DJANGO_DEBUG', 'True') == 'True'
