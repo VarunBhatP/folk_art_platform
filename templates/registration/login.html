@@ -12,17 +12,15 @@
                         <h2><i class="fas fa-sign-in-alt text-primary me-2"></i>Login</h2>
                         <p class="text-muted">Welcome back to Folk Art Platform</p>
                     </div>
-                    
-                    <!-- In templates/registration/login.html -->
-<form method="post">
-    {% csrf_token %}
-    
-    <input type="text" name="username" id="id_username" required>  <!-- name="username" -->
-    <input type="password" name="password" id="id_password" required>  <!-- name="password" -->
-    
-    <button type="submit">Login</button>
-</form>
-
+                    <form method="post" action="{% url 'login' %}">
+                        {% csrf_token %}
+                        
+                        <div class="mb-3">
+                            <label for="id_username" class="form-label">
+                                <i class="fas fa-user me-2"></i>Username
+                            </label>
+                            <input type="text" class="form-control" name="username" id="id_username" required>
+                        </div>
                         
                         <div class="mb-3">
                             <label for="id_password" class="form-label">
@@ -31,17 +29,13 @@
                             <input type="password" class="form-control" name="password" id="id_password" required>
                         </div>
                         
-                        {% if form.errors %}
-                            <div class="alert alert-danger">
-                                <i class="fas fa-exclamation-triangle me-2"></i>
-                                {% if form.errors.username %}
-                                    {{ form.errors.username.0 }}
-                                {% elif form.errors.password %}
-                                    {{ form.errors.password.0 }}
-                                {% else %}
-                                    Invalid username or password.
-                                {% endif %}
-                            </div>
+                        {% if messages %}
+                            {% for message in messages %}
+                                <div class="alert alert-{{ message.tags }}">
+                                    <i class="fas fa-exclamation-triangle me-2"></i>
+                                    {{ message }}
+                                </div>
+                            {% endfor %}
                         {% endif %}
                         
                         <div class="d-grid">

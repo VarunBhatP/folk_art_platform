@@ -1,6 +1,6 @@
 from django.shortcuts import render, get_object_or_404, redirect
 from django.contrib.auth.decorators import login_required
-from django.contrib.auth import login, logout
+from django.contrib.auth import login, logout, authenticate
 from django.contrib import messages
 from django.db.models import Q
 from django.http import JsonResponse
@@ -13,9 +13,26 @@ import base64
 from .models import Artwork, ArtistProfile, Comment, Cart, CartItem, Order, OrderItem
 from .forms import ArtworkForm, ArtistProfileForm, CommentForm, CustomUserCreationForm
 
+# Custom login view
+def custom_login(request):
+    print(f"=== LOGIN VIEW ===")
+    if request.method == 'POST':
+        username = request.POST.get('username')
+        password = request.POST.get('password')
+        user = authenticate(request, username=username, password=password)
+        if user is not None:
+            login(request, user)
+            print(f"✅ USER LOGGED IN! Username: {username}")
+            messages.success(request, f'Welcome back, {user.first_name}!')
+            return redirect('home')
+        else:
+            print(f"❌ LOGIN FAILED! Username: {username}")
+            messages.error(request, 'Invalid username or password.')
+    return render(request, 'registration/login.html')
+
 # Custom logout view
 class CustomLogoutView(View):
-    def get(self, request):
+    def dispatch(self, request, *args, **kwargs):
         logout(request)
         messages.success(request, 'You have been logged out successfully!')
         return redirect('home')
@@ -137,7 +154,9 @@ def save_canvas_art(request):
         title = data['title']
         format, imgstr = image_data.split(';base64,')
         ext = format.split('/')[-1]
-        image_file = ContentFile(base64.b64decode(imgstr), name=f'{title}.{ext}')
+        # Ensure the image is saved inside the "artworks/" directory within MEDIA_ROOT so Django can serve it correctly.
+        safe_title = "_".join(title.split())[:50]  # rudimentary slugify to avoid unsafe characters
+        image_file = ContentFile(base64.b64decode(imgstr), name=f'artworks/{safe_title}.{ext}')
         artist_profile, created = ArtistProfile.objects.get_or_create(user=request.user)
         artwork = Artwork.objects.create(
             artist=artist_profile,

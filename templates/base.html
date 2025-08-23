@@ -649,7 +649,7 @@
     <nav class="navbar navbar-expand-lg fixed-top" id="mainNavbar">
         <div class="container">
             <a class="navbar-brand display-font" href="{% url 'home' %}">
-                <span class="fas fa-palette me-2"></span>Folk Art Platform
+                <span class="fas fa-palette me-2"></span>KalaKruti
             </a>
             
             <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
@@ -739,7 +739,7 @@
             <div class="row align-items-center">
                 <div class="col-md-6">
                     <h4 class="display-font mb-3 text-gradient">
-                        <span class="fas fa-palette me-2"></span>Folk Art Platform
+                        <span class="fas fa-palette me-2"></span>KalaKruti
                     </h4>
                     <p class="mb-4 opacity-75">Preserving and promoting traditional Indian folk artforms through innovative digital experiences.</p>
                     <div class="d-flex gap-3">
@@ -780,7 +780,7 @@
             </div>
             <hr class="my-4 opacity-25">
             <div class="text-center">
-                <small class="opacity-50">&copy; 2025 Folk Art Platform. Crafted with love for preserving cultural heritage.</small>
+                <small class="opacity-50">&copy; 2025 KalaKruti. Crafted with love for preserving cultural heritage.</small>
             </div>
         </div>
     </footer>
@@ -810,19 +810,17 @@
             }
         }
 
-        // Loading states for buttons
-        document.addEventListener('DOMContentLoaded', function() {
-            const buttons = document.querySelectorAll('.btn[type="submit"]');
-            buttons.forEach(button => {
-                button.addEventListener('click', function() {
-                    this.classList.add('loading-shimmer');
-                    this.disabled = true;
-                    
-                    setTimeout(() => {
-                        this.classList.remove('loading-shimmer');
-                        this.disabled = false;
-                    }, 3000);
-                });
+        // Loading states for buttons - disable after form submit only
+        document.addEventListener('DOMContentLoaded', function () {
+            const submitButtons = document.querySelectorAll('form button[type="submit"]');
+            submitButtons.forEach(btn => {
+                const form = btn.closest('form');
+                if (form) {
+                    form.addEventListener('submit', function () {
+                        btn.classList.add('loading-shimmer');
+                        btn.disabled = true;
+                    });
+                }
             });
         });
 

@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Payment Successful{% endblock %}
+{% block content %}
+<div class="container py-5 text-center">
+    <div class="alert alert-success shadow-sm" role="alert">
+        <h2 class="fw-bold">Payment Successful!</h2>
+        <p class="mb-0">Thank you for your purchase. Your order <span class="fw-bold">#{{ order.id }}</span> has been placed successfully.</p>
+    </div>
+
+    <div class="mt-4">
+        <a href="{% url 'my_orders' %}" class="btn btn-primary me-2">View My Orders</a>
+        <a href="{% url 'gallery' %}" class="btn btn-outline-secondary">Continue Shopping</a>
+    </div>
+</div>
+{% endblock %}

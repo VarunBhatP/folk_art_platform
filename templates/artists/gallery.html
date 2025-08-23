@@ -26,26 +26,7 @@
 
 <div class="row">
     {% for artwork in artworks %}
-    <!-- Add this inside each artwork card -->
-<div class="card-body">
-    <h5 class="card-title">{{ artwork.title }}</h5>
-    <p class="card-text">{{ artwork.description|truncatewords:15 }}</p>
     
-    <!-- Price Display -->
-    {% if artwork.is_for_sale and artwork.price > 0 %}
-        <p class="card-text">
-            <strong class="text-success">₹{{ artwork.price }}</strong>
-            <a href="{% url 'add_to_cart' artwork.id %}" class="btn btn-sm btn-outline-primary ms-2">
-                <span class="fas fa-cart-plus"></span> Add to Cart
-            </a>
-        </p>
-    {% else %}
-        <p class="card-text text-muted">Not for sale</p>
-    {% endif %}
-    
-    <a href="{% url 'artwork_detail' artwork.pk %}" class="btn btn-primary">View Details</a>
-</div>
-
     <div class="col-md-4 mb-4">
         <div class="card">
             {% if artwork.image %}
@@ -57,6 +38,16 @@
                     <small class="text-muted">by {{ artwork.artist.user.first_name }} {{ artwork.artist.user.last_name }}</small><br>
                     {{ artwork.description|truncatewords:15 }}
                 </p>
+                {% if artwork.is_for_sale and artwork.price > 0 %}
+                    <p class="card-text mb-2">
+                        <strong class="text-success">₹{{ artwork.price }}</strong>
+                        <a href="{% url 'add_to_cart' artwork.id %}" class="btn btn-sm btn-outline-primary ms-2">
+                            <span class="fas fa-cart-plus"></span> Add to Cart
+                        </a>
+                    </p>
+                {% else %}
+                    <p class="card-text text-muted">Not for sale</p>
+                {% endif %}
                 <div class="d-flex justify-content-between align-items-center">
                     <a href="{% url 'artwork_detail' artwork.pk %}" class="btn btn-primary btn-sm">View Details</a>
                     <small class="text-muted">{{ artwork.views }} views</small>
